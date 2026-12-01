@@ -3,6 +3,8 @@ import { useEffect } from "react";
 declare global {
   interface Window {
     lucide?: { createIcons: () => void };
+    runTerminalCommand?: (cmd: string) => void;
+    copyToClipboard?: (text: string, label: string) => void;
   }
 }
 
@@ -968,11 +970,11 @@ export default function App() {
 
         
         <div className="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs font-mono">
-          <button onclick="runTerminalCommand('skills')" className="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-400 hover:scale-105 transition-all">skills</button>
-          <button onclick="runTerminalCommand('experience')" className="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-400 hover:scale-105 transition-all">experience</button>
-          <button onclick="runTerminalCommand('resume')" className="px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-950/80 text-blue-600 dark:text-blue-300 hover:scale-105 transition-all font-semibold">resume</button>
-          <button onclick="runTerminalCommand('contact')" className="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-400 hover:scale-105 transition-all">contact</button>
-          <button onclick="runTerminalCommand('clear')" className="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-500 hover:text-red-400 transition-all">clear</button>
+          <button onClick={() => window.runTerminalCommand?.("skills")} className="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-400 hover:scale-105 transition-all">skills</button>
+          <button onClick={() => window.runTerminalCommand?.("experience")} className="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-400 hover:scale-105 transition-all">experience</button>
+          <button onClick={() => window.runTerminalCommand?.("resume")} className="px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-950/80 text-blue-600 dark:text-blue-300 hover:scale-105 transition-all font-semibold">resume</button>
+          <button onClick={() => window.runTerminalCommand?.("contact")} className="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-400 hover:scale-105 transition-all">contact</button>
+          <button onClick={() => window.runTerminalCommand?.("clear")} className="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-500 hover:text-red-400 transition-all">clear</button>
         </div>
       </div>
 
@@ -1174,7 +1176,7 @@ export default function App() {
                   </a>
                 </div>
               </div>
-              <button onclick="copyToClipboard('abhishek.anand.7601@gmail.com', 'Email')" className="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-200/80 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-all hover:scale-105 active:scale-95">
+              <button onClick={() => window.copyToClipboard?.("abhishek.anand.7601@gmail.com", "Email")} className="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-200/80 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-all hover:scale-105 active:scale-95">
                 Copy
               </button>
             </div>
@@ -1192,7 +1194,7 @@ export default function App() {
                   </a>
                 </div>
               </div>
-              <button onclick="copyToClipboard('+918839617601', 'Phone')" className="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-200/80 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-all hover:scale-105 active:scale-95">
+              <button onClick={() => window.copyToClipboard?.("+918839617601", "Phone")} className="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-200/80 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-all hover:scale-105 active:scale-95">
                 Copy
               </button>
             </div>
@@ -1238,7 +1240,7 @@ export default function App() {
 
               <div>
                 <label htmlFor="form-message" className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Message / Role Details</label>
-                <textarea id="form-message" rows="4" required placeholder="Hi Abhishek, we are hiring for a Senior Frontend / React Developer role..." className="w-full px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm resize-none transition-all"></textarea>
+                <textarea id="form-message" rows={4} required placeholder="Hi Abhishek, we are hiring for a Senior Frontend / React Developer role..." className="w-full px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm resize-none transition-all"></textarea>
               </div>
 
               <button type="submit" className="w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-lg shadow-blue-500/25 transition-all hover:scale-102 active:scale-98 flex items-center justify-center space-x-2">
